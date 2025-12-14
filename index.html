@@ -1,0 +1,120 @@
+<html lang="en">
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+
+
+button:hover {
+background-color: #3a5be0;
+}
+
+
+.error {
+color: red;
+font-size: 12px;
+display: none;
+}
+
+
+.success {
+color: green;
+text-align: center;
+margin-top: 10px;
+display: none;
+}
+</style>
+</head>
+<body>
+
+
+<div class="box">
+<h2>Register</h2>
+
+
+<form id="registerForm">
+
+
+<label>Name</label>
+<input type="text" id="name">
+<div class="error" id="nameErr">name required</div>
+
+
+<label>Email</label>
+<input type="text" id="email">
+<div class="error" id="emailErr">email not valid</div>
+
+
+<label>Password</label>
+<input type="password" id="password">
+<div class="error" id="passErr">password required</div>
+
+
+<label>Confirm Password</label>
+<input type="password" id="confirm">
+<div class="error" id="confirmErr">passwords not same</div>
+
+
+<button type="submit">Submit</button>
+<div class="success" id="successMsg">Done</div>
+</form>
+</div>
+
+
+<script>
+const form = document.getElementById('registerForm');
+
+
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+
+
+var name = document.getElementById('name').value;
+var email = document.getElementById('email').value;
+var password = document.getElementById('password').value;
+var confirm = document.getElementById('confirm').value;
+
+
+// errors
+document.getElementById('nameErr').style.display = 'none';
+document.getElementById('emailErr').style.display = 'none';
+document.getElementById('passErr').style.display = 'none';
+document.getElementById('confirmErr').style.display = 'none';
+document.getElementById('successMsg').style.display = 'none';
+
+
+let ok = true;
+
+
+if (name == '') {
+document.getElementById('nameErr').style.display = 'block';
+ok = false;
+}
+
+
+// very simple email check (junior style)
+if (email.indexOf('@') === -1) {
+document.getElementById('emailErr').style.display = 'block';
+ok = false;
+}
+
+
+if (password == '') {
+document.getElementById('passErr').style.display = 'block';
+ok = false;
+}
+
+
+if (password != confirm) {
+document.getElementById('confirmErr').style.display = 'block';
+ok = false;
+}
+
+
+if (ok) {
+document.getElementById('successMsg').style.display = 'block';
+form.reset();
+}
+});
+</html>
